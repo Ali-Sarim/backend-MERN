@@ -1,0 +1,49 @@
+1) Setting up parsers for form
+
+app.use(express.json());
+app.use(express.urlencoded({extended: true}));
+// yh do liness hi parser hoti h yr
+
+2) Setting up ejs for ejs pages
+
+    1 -> npm i ejs
+    2 -> setup as a view engine
+    3 -> app.set('view engine','ejs'); //app.use k phle bdme khi v likh skte.
+    4 -> create folder (views speeling must be correct) then index.ejs => html ki trh hi hoti h ejs bs dynamic hoti h like 2+2=4 and degi html static h toh woh 2+2 dikahati
+    5 ->  <h1> hey <%= 2+2%></h1> kch essa syntax hota h ejs k => <%= 2+2%>
+    6 -> hm render krte h files ko like index.ejs => app.get('/', (req, res) => {
+                                                            res.render('index')
+                                                    })
+    Note:- file extension name nai aata h.
+
+3) Setting up public static files
+
+    1 -> import path from 'path'
+         import { fileURLToPath } from 'node:url'
+    2 -> app.use(express.static(path.join(__dirname,'public'))); => yh express ko help krta h to locate directory (__dirname) pr uske aage likha h (public) mtlbh public wla folder dhndlo system mein se.
+    3 -> // __dirname fix
+            const __filename = fileURLToPath(import.meta.url)
+            const __dirname = path.dirname(__filename) => yh step 2 m path.join joh likha uska (path) word joh h woh bnaya yhi jyega system to find
+
+
+4) dynamic Routing
+
+//hum log kai br kaii routes dekhte unmein srf ek hissa change hota h like profile
+    ex => /profile/Ali
+          /profile/Ameena
+          /profile/AliAmeena
+
+steps to do dynamic Routing
+
+    1 -> sbse phle browser pr jao
+    2 -> url likho joh chiyn
+    3 -> abh us url route ko create kriye
+    4 -> response bhjiye kch v
+    5 -> abh ussi url ko agr dynamic bnana h realise kro konsa part dynamic haii like (usernaem,age) aur uske agge route m (:) lga do
+
+    code =>
+            app.get('/profile/:username', (req, res) => {
+                    res.send(`welcome ${req.params.username}`)
+            })
+
+yha req.params ka mtlbh hota h (:) wla part ya dynamic part
